@@ -12,7 +12,7 @@ Minimal backend scaffold for OAuth 2.0 auth, token encryption, basic GHL API cal
 
 ## Quick start
 1. Copy `.env.example` to `.env` and fill values.
-2. Install dependencies: `npm install`
+2. Install dependencies: `npm ci`
 3. Start server: `npm start`
 
 ## Endpoints
@@ -60,3 +60,13 @@ Table: ghl_connections
 - Confirm scopes and supported webhook signature header
 - Set up HTTPS for production
 - Set up database and migrate token store
+
+
+## Local checks
+
+Run `npm ci` and `npm test` with Node 22 or later. The refresh tests use an
+in-process HTTP adapter and synthetic values. They make no requests to GHL.
+
+Concurrent refreshes share one request per connection in this process. If the
+store moves to a shared database, coordinate refreshes across workers and
+check the connection version at write time.
